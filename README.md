@@ -15,7 +15,9 @@ leaves the machine.
 - Top requested paths and client IPs, top 404 paths.
 - **Suspicious probes**: requests for `.env`, `.git`, `wp-login.php`, `xmlrpc.php`,
   `phpmyadmin`, and friends, plus known scanner user agents. Includes a
-  "probes that SUCCEEDED" line listing any sensitive path that returned 2xx.
+  "Probe requests returning 2xx - review required" table. A 2xx response
+  alone does not confirm exposure or exploitation; static pages can ignore
+  attack query parameters and return the normal homepage.
 - **Login POSTs** by IP and outcome, to spot password guessing and sign-ins.
 - Top user agents, conversion-pixel counts for the marketing site, and
   cross-site visitor intersections (`comm`) when several sites are analyzed.
@@ -63,12 +65,11 @@ Apache Log Report  (generated 2026-10-04 20:53 EDT on webserver)
 Covering: yesterday
 
 -- The 30-second daily read --------------------------------------------
-  1. "Probes that SUCCEEDED" says none on every site.
+  1. Review "Probe requests returning 2xx"; a 2xx alone does not establish a breach.
   2. "Login POSTs" is zero, or only your own IP prefix with a 302.
   3. The status class table has no 5xx line.
   4. Totals and top IPs look roughly like the day before.
-  If all four hold, the day was normal. Everything else in the report is
-  context for when one of them doesn't.
+  These checks flag items to investigate; passing them does not prove security.
 ------------------------------------------------------------------------
 
 ######## minigolf ########
@@ -129,7 +130,8 @@ Log file: /var/log/apache2/access.log.1
          154  35.197.157.x
          141  34.146.254.x
          140  20.213.164.x
-  !! Probes that SUCCEEDED (2xx):
+  !! Probe requests returning 2xx - review required:
+     A 2xx response alone does not confirm exposure or exploitation.
     (none)
 
 == Login POSTs (password guessing / successful sign-ins) ==

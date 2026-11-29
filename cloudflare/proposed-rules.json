@@ -1,0 +1,33 @@
+{
+  "zone": "kingsportableminigolf.com",
+  "status": "prepared; not yet deployed",
+  "rules": [
+    {
+      "description": "Block WordPress probes on non-WordPress sites",
+      "action": "block",
+      "expression": "(http.host in {\"kingsportableminigolf.com\" \"www.kingsportableminigolf.com\" \"portal.kingsportableminigolf.com\"} and (starts_with(lower(http.request.uri.path), \"/wp-\") or lower(http.request.uri.path) eq \"/xmlrpc.php\" or lower(http.request.uri.path) eq \"/wordpress\" or starts_with(lower(http.request.uri.path), \"/wordpress/\")))",
+      "enabled": true
+    },
+    {
+      "description": "Block sensitive dotfile probes",
+      "action": "block",
+      "expression": "(http.host in {\"kingsportableminigolf.com\" \"www.kingsportableminigolf.com\" \"portal.kingsportableminigolf.com\"} and (lower(http.request.uri.path) contains \"/.env\" or lower(http.request.uri.path) contains \"/.git\" or lower(http.request.uri.path) contains \"/.aws\" or lower(http.request.uri.path) contains \"/.htaccess\" or lower(http.request.uri.path) contains \"/.htpasswd\" or lower(http.request.uri.path) contains \"/.ds_store\"))",
+      "enabled": true
+    }
+  ],
+  "preserved_paths": [
+    "/admin",
+    "/admin/login",
+    "/livewire/update",
+    "/events/{event}/invoice",
+    "/.well-known/acme-challenge/{token}",
+    "/.well-known/security.txt",
+    "/track/call.gif",
+    "/track/quote.gif"
+  ],
+  "portfolio_bot_fight_mode": {
+    "zone": "raulanayamelendez.dev",
+    "status": "pending dashboard configuration and browser verification",
+    "plan": "Free Bot Fight Mode; no paid upgrade"
+  }
+}

@@ -233,9 +233,10 @@ section_probes() {
         top_n "$probes" 1 "$TOPN" | print_counts | sed 's/^/  /'
     fi
 
-    # The one line that matters: a probe that got a 2xx means the thing
-    # being probed for actually exists and was served.  Should always be none.
-    echo "  !! Probes that SUCCEEDED (2xx):"
+    # A 2xx is a review signal, not proof of exploitation: static pages may
+    # ignore malicious query parameters or return a generic fallback page.
+    echo "  !! Probe requests returning 2xx - review required:"
+    echo "     A 2xx response alone does not confirm exposure or exploitation."
     # (path matches only: a scanner UA fetching "/" is not a finding)
     awk -F'\t' '$5 ~ /^2/ && tolower($4) ~ ENVIRON["PROBE_PATHS"]' "$probes" > "$WORKDIR/probes-ok.tsv"
     top_n "$WORKDIR/probes-ok.tsv" 4 "$TOPN" | print_counts | sed 's/^/  /'
@@ -361,12 +362,11 @@ print_daily_read() {
     cat <<'CHECK'
 
 -- The 30-second daily read --------------------------------------------
-  1. "Probes that SUCCEEDED" says none on every site.
+  1. Review "Probe requests returning 2xx"; a 2xx alone does not establish a breach.
   2. "Login POSTs" is zero, or only your own IP prefix with a 302.
   3. The status class table has no 5xx line (if it does, see "Server errors").
   4. Totals and top IPs look roughly like the day before.
-  If all four hold, the day was normal. Everything else in the report is
-  context for when one of them doesn't.
+  These checks flag items to investigate; passing them does not prove security.
 ------------------------------------------------------------------------
 CHECK
 }
