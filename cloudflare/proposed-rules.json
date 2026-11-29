@@ -1,18 +1,20 @@
 {
   "zone": "kingsportableminigolf.com",
-  "status": "prepared; not yet deployed",
+  "status": "deployed and verified 2026-11-29",
   "rules": [
     {
       "description": "Block WordPress probes on non-WordPress sites",
       "action": "block",
       "expression": "(http.host in {\"kingsportableminigolf.com\" \"www.kingsportableminigolf.com\" \"portal.kingsportableminigolf.com\"} and (starts_with(lower(http.request.uri.path), \"/wp-\") or lower(http.request.uri.path) eq \"/xmlrpc.php\" or lower(http.request.uri.path) eq \"/wordpress\" or starts_with(lower(http.request.uri.path), \"/wordpress/\")))",
-      "enabled": true
+      "enabled": true,
+      "deployment_status": "Active; confirmed in Cloudflare dashboard"
     },
     {
       "description": "Block sensitive dotfile probes",
       "action": "block",
       "expression": "(http.host in {\"kingsportableminigolf.com\" \"www.kingsportableminigolf.com\" \"portal.kingsportableminigolf.com\"} and (lower(http.request.uri.path) contains \"/.env\" or lower(http.request.uri.path) contains \"/.git\" or lower(http.request.uri.path) contains \"/.aws\" or lower(http.request.uri.path) contains \"/.htaccess\" or lower(http.request.uri.path) contains \"/.htpasswd\" or lower(http.request.uri.path) contains \"/.ds_store\"))",
-      "enabled": true
+      "enabled": true,
+      "deployment_status": "Active; confirmed in Cloudflare dashboard"
     }
   ],
   "preserved_paths": [
@@ -27,7 +29,26 @@
   ],
   "portfolio_bot_fight_mode": {
     "zone": "raulanayamelendez.dev",
-    "status": "pending dashboard configuration and browser verification",
+    "status": "enabled on Free plan; dashboard on; browser navigation and terminal tested",
     "plan": "Free Bot Fight Mode; no paid upgrade"
+  },
+  "verification": {
+    "date": "2026-11-29",
+    "http_checks_passed": 15,
+    "probe_responses": 403,
+    "normal_pages": 200,
+    "portal_unauthenticated_admin": "redirects to login",
+    "certificate_paths": "security.txt 200; nonexistent ACME token 404",
+    "browser_checks": [
+      "portfolio terminal skills command and contact navigation",
+      "marketing quote form course-length controls",
+      "portal login form"
+    ],
+    "limitations": [
+      "No quote submitted or call triggered",
+      "No authenticated portal workflow performed",
+      "Portfolio console shows CSP blocking static.cloudflareinsights.com analytics beacon; core site functions tested successfully",
+      "Long-term bot reduction and false-positive rate not yet measured"
+    ]
   }
 }
